@@ -83,6 +83,31 @@
         certifications: /\b(certifications?|licenses?|credentials)\b/i
     };
 
+    const SAMPLE_RESUME = `Alex Morgan
+Software Engineer
+alex.morgan@example.invalid
+
+SUMMARY
+Software engineer with 5 years of experience building accessible web applications and reliable APIs. Enjoys improving product quality through thoughtful collaboration and measurable iteration.
+
+EXPERIENCE
+Software Engineer | Cedar Labs (fictional) | 2022-Present
+- Built React and TypeScript features used by 12,000 monthly customers.
+- Reduced page load time by 35% by profiling client-side rendering and optimizing assets.
+- Added automated Jest tests that raised component coverage from 62% to 84%.
+- Partnered with design and product teams to deliver accessible workflows.
+
+Associate Software Engineer | Harbor Software (fictional) | 2020-2022
+- Developed Node.js and PostgreSQL API endpoints for a scheduling product.
+- Automated release checks with GitHub Actions, cutting manual verification time by 4 hours per release.
+- Investigated production issues and documented fixes for the support team.
+
+EDUCATION
+B.S. Computer Science | Example State University | 2020
+
+SKILLS
+JavaScript, TypeScript, React, Node.js, PostgreSQL, Jest, GitHub Actions, HTML, CSS, accessibility`;
+
     /* ----------------------------------------------------------
        Small DOM helpers
        ---------------------------------------------------------- */
@@ -673,6 +698,17 @@
         document.querySelector('.calculator-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    function loadSampleResume() {
+        const resume = $('resumeText');
+        if (resume.value.trim() && !window.confirm('Replace the current resume text with a fictional sample?')) return;
+
+        resume.value = SAMPLE_RESUME;
+        $('resumeFile').value = '';
+        $('resumeInputArea').querySelector('.file-preview')?.remove();
+        resume.dispatchEvent(new Event('input', { bubbles: true }));
+        toast('Fictional sample resume loaded.', 'success');
+    }
+
     function switchTab(name) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
@@ -695,6 +731,7 @@
             $('jdText').value = ''; $('jdInputArea').querySelector('.file-preview')?.remove();
             updateCharCount('jdText', 'jdCharCount'); refreshAnalyzeState();
         });
+        $('loadSampleResume').addEventListener('click', loadSampleResume);
 
         // File uploads
         $('resumeFile').addEventListener('change', (e) => {
