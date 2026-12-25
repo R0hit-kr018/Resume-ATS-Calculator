@@ -26,9 +26,9 @@ No installation needed — it's a static site.
 
 For PDF/DOCX upload, use a local server instead:
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
-Then open `http://localhost:8000`.
+Run the command from the project folder, then open `http://localhost:8000`.
 
 ## How to Use
 1. Paste your resume on the left.
