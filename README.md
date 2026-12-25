@@ -42,3 +42,4 @@ HTML, CSS, and Vanilla JavaScript — no frameworks.
 ---
 Built by **Rohit Kumar** · © 2026
 # Resume-ATS-Calculator
+live link - https://deploy-preview-3--resumeatsrk.netlify.app/
