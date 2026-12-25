@@ -7,6 +7,7 @@ A web app that checks your resume against a job description and gives an **ATS c
 - Keyword match: found / missing
 - Skills, format, and impact analysis
 - Suggestions to improve your resume
+- Load a fictional sample resume to try the analyzer
 - Upload `.txt` / `.pdf` / `.docx` or paste text
 - Export report as JSON or PDF
 
@@ -31,7 +32,7 @@ python3 -m http.server 8000
 Run the command from the project folder, then open `http://localhost:8000`.
 
 ## How to Use
-1. Paste your resume on the left.
+1. Paste your resume on the left, or click **Try sample** to load the fictional example. Replacing existing text requires confirmation.
 2. Paste the job description on the right.
 3. Click **Analyze Resume** to see your score and suggestions.
 
